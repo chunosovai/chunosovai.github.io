@@ -87,3 +87,45 @@ body[data-view=project] #contact .contact-methods svg { width: 18px; height: 18p
 @media (min-width: 741px) {
   body[data-view=project] #contact { text-align: left; }
 }
+
+/* Both gallery headings share the left edge of the middle frame. */
+@media (min-width: 701px) {
+  :is(.development, .motion) .case-section-label {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  :root[lang="ru"] .case-cover {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  :root[lang="ru"] .case-cover > .export { border-radius: 0; }
+  :root[lang="ru"] .case-cover::after {
+    content: "";
+    position: absolute;
+    top: 26.8cqw;
+    left: 0;
+    width: 47%;
+    height: 19.1cqw;
+    background: #000;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 740px), (prefers-reduced-motion: reduce) {
+  .motion .scene-open span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    left: 50%;
+    bottom: auto;
+    top: 50%;
+    translate: -50% -50%;
+    background: #151311af;
+    border: 1px solid #ffffff91;
+  }
+}

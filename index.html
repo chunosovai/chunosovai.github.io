@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg?v=orange-outline" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" data-en-content="Cinematic short films, brand concepts and animation." content="Короткометражное кино, рекламные концепты и анимация.">
 <meta name="theme-color" content="#111110">
@@ -216,10 +216,10 @@ html { scroll-snap-type: none; overflow-anchor: none; }
 <link rel="preload" as="font" type="font/ttf" crossorigin href="fonts/Raleway.ttf">
 <link rel="preload" as="font" type="font/ttf" crossorigin href="fonts/Inter.ttf">
 <link rel="stylesheet" href="cinema.css">
-<link rel="stylesheet" href="home.css?v=7-lang">
-<link rel="stylesheet" href="player.css?v=7">
-<link rel="stylesheet" href="layout.css?v=9-mobile-section-spacing">
-<script defer src="player.js?v=8-scroll"></script>
+<link rel="stylesheet" href="home.css?v=10-desktop-nav">
+<link rel="stylesheet" href="player.css?v=10-idle">
+<link rel="stylesheet" href="layout.css?v=10-header-gaps">
+<script defer src="player.js?v=10-idle"></script>
 </head>
 <body data-view="home">
 <header class="site-header">
@@ -277,7 +277,7 @@ html { scroll-snap-type: none; overflow-anchor: none; }
      </div>
     </div>
   </article>
-  <article class="work" id="villa-life" data-group="brands" data-home aria-labelledby="villa-life-title">
+  <article class="work" id="villa-life" data-group="brands" aria-labelledby="villa-life-title">
    <div class="film-cover inline-stage wide">
     <video id="villa-life-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/villa-life/cover.png" src="projects/villa-life/film.mp4" aria-label="Атмосфера виллы" data-en-label="Villa Life" hidden></video>
     <button class="inline-start" type="button" aria-label="Смотреть фильм «Атмосфера виллы»" data-en-label="Watch Villa Life">
@@ -309,7 +309,7 @@ html { scroll-snap-type: none; overflow-anchor: none; }
      </div>
     </div>
   </article>
-  <article class="work" id="the-coast-road" data-group="stories" data-home aria-labelledby="the-coast-road-title">
+  <article class="work" id="the-coast-road" data-group="stories" aria-labelledby="the-coast-road-title">
    <div class="film-cover inline-stage wide">
     <video id="the-coast-road-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/the-coast-road/cover.jpg?v=2" src="projects/the-coast-road/film.mp4" aria-label="В одном ритме" data-en-label="Same Beat" hidden></video>
     <button class="inline-start" type="button" aria-label="Смотреть фильм «В одном ритме»" data-en-label="Watch Same Beat">
@@ -325,7 +325,7 @@ html { scroll-snap-type: none; overflow-anchor: none; }
   </article>
   <article class="work" id="lamborghini" data-group="brands" data-home>
    <div class="film-cover wide inline-stage">
-    <video id="lamborghini-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/revuelto/cover.jpg" src="projects/revuelto/film-final.mp4" aria-label="Lamborghini Revuelto" hidden></video>
+    <video id="lamborghini-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/revuelto/cover.jpg" src="projects/revuelto/film-final.mp4?v=balanced-audio" aria-label="Lamborghini Revuelto" hidden></video>
     <button id="lamborghini-start" class="inline-start" type="button" aria-label="Смотреть Lamborghini Revuelto" data-en-label="Watch Lamborghini Revuelto">
      <img src="projects/revuelto/cover.jpg" width="1920" height="1080" alt="Lamborghini Revuelto на горной дороге" loading="lazy" data-en-alt="Lamborghini Revuelto on a mountain road"><span class="play" aria-hidden="true"></span>
     </button>
@@ -353,7 +353,7 @@ html { scroll-snap-type: none; overflow-anchor: none; }
      </div>
     </div>
   </article>
-  <article class="work with-stills" id="lost-cherry" data-group="brands" data-home>
+  <article class="work with-stills" id="lost-cherry" data-group="brands">
    <div class="lost-stage">
     <a class="still case-link" href="projects/lost-cherry/film-centered.html" aria-label="Lost Cherry — о проекте" data-en-label="Lost Cherry — about the project"><img src="projects/lost-cherry/assets/still-03.png" alt="Вишня с каплей на чёрном фоне" loading="lazy" width="1080" height="1920" data-en-alt="Cherry against black"></a>
     <div class="film-cover inline-stage">
@@ -408,7 +408,7 @@ html { scroll-snap-type: none; overflow-anchor: none; }
   </div>
   <article class="work" id="sprite" data-group="brands" hidden aria-labelledby="sprite-title">
    <div class="film-cover wide inline-stage">
-    <video id="sprite-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/sprite/cover.jpg" src="projects/sprite/film.mp4" aria-label="Sprite — Вкус момента" hidden></video>
+    <video id="sprite-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/sprite/cover.jpg" src="projects/sprite/film.mp4?v=clean-audio" aria-label="Sprite — Вкус момента" hidden></video>
     <button class="inline-start" type="button" aria-label="Смотреть Sprite — Вкус момента" data-en-label="Watch Sprite — Taste the Moment">
      <img src="projects/sprite/cover.jpg" width="1920" height="1080" alt="Герой с банкой Sprite в солнечном бассейне" loading="lazy" data-en-alt="Man with a Sprite can in a sunny pool"><span class="play" aria-hidden="true"></span>
     </button>
@@ -537,12 +537,12 @@ html { scroll-snap-type: none; overflow-anchor: none; }
  <div class="contact-methods">
   <a class="contact-email" href="mailto:chunosovsed@gmail.com">chunosovsed@gmail.com</a>
   <div class="contact-socials">
-   <a class="contact-social" href="https://t.me/sergeichunosov">Telegram</a>
-   <a class="contact-social" href="https://www.instagram.com/chunosov.ai/">Instagram</a>
+   <a class="contact-social" href="https://t.me/sergeichunosov" target="_blank" rel="noopener noreferrer">Telegram</a>
+   <a class="contact-social" href="https://www.instagram.com/chunosov.ai/" target="_blank" rel="noopener noreferrer">Instagram</a>
   </div>
  </div>
  <figure class="contact-qr">
-   <a href="https://t.me/sergeichunosov" aria-label="Telegram">
+   <a href="https://t.me/sergeichunosov" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
    <img src="projects/lost-cherry/assets/contact-qr.png" width="390" height="390" loading="lazy" alt="QR-код для связи в Telegram" data-en-alt="QR code for personal Telegram contact">
    </a>
    <figcaption data-en="Telegram QR code">QR-код Telegram</figcaption>
@@ -727,7 +727,11 @@ document.querySelectorAll('.inline-stage').forEach(stage => {
     });
   });
   player.addEventListener('play', () => {
-    inlinePlayers.forEach(other => { if (other !== player) other.pause(); });
+    for (const other of inlinePlayers) {
+      if (other === player || other.hidden) continue;
+      hidePlayer(other);
+      other.parentElement.querySelector('.inline-start').hidden = false;
+    }
   });
   restoreOnEnd(player, cover, () => hidePlayer(player));
 });

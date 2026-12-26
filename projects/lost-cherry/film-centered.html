@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-ru="Lost Cherry — Сергей Чуносов">Lost Cherry — Sergei Chunosov</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="../../favicon.svg?v=orange-outline" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-ru="Lost Cherry — Сергей Чуносов">Lost Cherry — Sergei Chunosov</title><style>
 @font-face{font-family:Manrope;src:url(fonts/Manrope.ttf);font-weight:200 800;font-display:block}@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond-Italic.ttf);font-style:italic;font-weight:300 700;font-display:block}
 *{box-sizing:border-box}html,body{margin:0;background:#000;color:#f1eae3}body{font-family:Manrope,sans-serif}.cover{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#000}.visual{position:absolute;left:53%;top:3%;width:40%;height:94%;margin:0;background:#000}.visual img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}.copy{position:absolute;left:13%;top:14%;width:39%;z-index:1}.eyebrow{font-size:.79vw;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#bdaba1;margin:0 0 2.7vw}h1{margin:0;font-weight:400;letter-spacing:-.055em;font-size:10vw;line-height:1}h1 span{display:block}h1 em{font-family:Cormorant,serif;font-size:1.2em;line-height:.98;font-weight:450;letter-spacing:-.035em;color:#d4a49e;display:block;margin:0}.description{font-size:1.15vw;line-height:1.85;max-width:36vw;color:#c3bab3;margin:2vw 0 0;letter-spacing:.005em}.discipline{font-size:.72vw;letter-spacing:.025em;color:#a79b93;margin:1.4vw 0 0}.author{position:absolute;left:13%;bottom:10%;font-size:.74vw;margin:0;color:#c1b7af}.author span{display:block;color:#a79b93;margin-top:.5em}@media(max-width:600px){.cover{aspect-ratio:auto;min-height:1060px}.copy{left:8%;top:48px;width:84%}.eyebrow{font-size:9px;margin-bottom:26px}h1{font-size:76px}.description{font-size:13px;max-width:310px;margin-top:22px}.discipline{font-size:9px;margin-top:12px}.author{left:8%;bottom:auto;top:405px;font-size:10px}.visual{top:490px;bottom:0;left:0;right:0;width:100%;height:570px;padding:0}.visual img{object-fit:contain}}
 .film{height:56.25vw;min-height:640px;background:#000;display:flex;align-items:center;justify-content:center;padding:4vw 0 5vw}.film video{display:block;height:100%;max-width:88%;aspect-ratio:9/16;object-fit:contain;background:#000}@media(max-width:600px){.film{height:auto;min-height:0;padding:48px 0}.film video{height:auto;width:84%}}
@@ -173,21 +173,18 @@
   .case-section-label { justify-self: center; }
 }
 @media (max-width: 600px) {
-  :root[lang="ru"] .case-cover > img {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 47% 100%, 47% 58.5%, 0 58.5%);
-  }
   .case-cover-copy { position: static; width: auto; padding: 0 8.7% 18px; font-size: 14px; }
   .case-cover-copy .case-cover-credit { margin-top: 8px; font-size: 12px; }
 }
 </style><link rel="stylesheet" href="../../studio.css"><style>
 @font-face{font-family:Inter;src:url(../../fonts/Inter.ttf);font-weight:100 900}
 @font-face{font-family:Raleway;src:url(../../fonts/Raleway.ttf);font-weight:100 900}
-</style><link rel="stylesheet" href="../../player.css?v=2">
+</style><link rel="stylesheet" href="../../player.css?v=10-idle">
 <link rel="stylesheet" href="../../cinema.css">
-<link rel="stylesheet" href="../../home.css?v=7-lang">
-<link rel="stylesheet" href="case.css?v=9-gallery-01">
-<link rel="stylesheet" href="../../layout.css?v=8-player">
-<script defer src="../../player.js?v=8-scroll"></script>
+<link rel="stylesheet" href="../../home.css?v=10-desktop-nav">
+<link rel="stylesheet" href="case.css?v=10-mobile-cover-motion">
+<link rel="stylesheet" href="../../layout.css?v=10-header-gaps">
+<script defer src="../../player.js?v=10-idle"></script>
 </head><body data-view="project">
 <header class="site-header">
  <div class="shell top">
@@ -221,6 +218,7 @@
 <video controlslist="nodownload" controls playsinline preload="metadata" poster="assets/still-01.png" aria-label="Lost Cherry">
 <source src="assets/lost-cherry-film.mp4" type="video/mp4"></video>
 <button type="button" class="film-start" hidden aria-label="Play Lost Cherry" data-ru-label="Смотреть Lost Cherry">▶</button>
+<button type="button" class="inline-close" aria-label="Close video" data-ru-label="Закрыть видео"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div></section><section class="development" id="block-03"><div class="development-inner"><h2 class="art-heading"><span class="case-section-copy case-en"><span class="case-section-label"><small>01 / Stills</small><span>Visual development</span></span></span><span class="case-section-copy case-ru"><span class="case-section-label"><small>01 / Статичные кадры</small><span>Визуальная разработка</span></span></span></h2><div class="stills-grid"><figure><button class="still" data-image><img src="assets/still-01.png" alt="Bottle detail among cherries" data-ru-alt="Деталь флакона среди вишен" width="1536" height="2752"></button></figure><figure><button class="still" data-image><img src="assets/still-03.png" alt="Cherry with a hanging drop" data-ru-alt="Вишня с каплей" width="1536" height="2752"></button></figure><figure><button class="still" data-image><img src="assets/still-02.png" alt="Lost Cherry bottle among cherries" data-ru-alt="Флакон Lost Cherry среди вишен" width="1536" height="2752"></button></figure></div></div></section><section class="development continuation" id="block-04"><div class="development-inner"><div class="stills-grid"><figure><button class="still" data-image><img src="assets/still-04.png" alt="Dark cherry liquid texture" data-ru-alt="Фактура тёмной вишнёвой жидкости" width="1536" height="2752"></button></figure><figure><button class="still" data-image><img src="assets/still-05.png" alt="Bottle detail with flowers and almonds" data-ru-alt="Деталь флакона, цветы и миндаль" width="1536" height="2752"></button></figure><figure><button class="still" data-image><img src="assets/still-06.png" alt="Lost Cherry bottle with red backlighting" data-ru-alt="Флакон Lost Cherry в красной подсветке" width="1536" height="2752"></button></figure></div></div></section><section class="motion" id="block-05"><div class="development-inner"><h2 class="art-heading"><span class="case-section-copy case-en"><span class="case-section-label"><small>02 / AI Animation</small><span>From Still to Motion</span></span></span><span class="case-section-copy case-ru"><span class="case-section-label"><small>02 / AI-анимация</small><span>От кадра к движению</span></span></span></h2><div class="stills-grid"><button class="scene-open" data-scene="1" aria-label="Play: Bottle detail among cherries" data-ru-label="Смотреть: Деталь флакона среди вишен"><video controlslist="nodownload" class="scene-preview" muted playsinline loop preload="none" poster="assets/still-01.png" src="assets/scene-1.mp4"></video><span aria-hidden="true">▶</span></button><button class="scene-open" data-scene="4" aria-label="Play: Cherry with a hanging drop" data-ru-label="Смотреть: Вишня с каплей"><video controlslist="nodownload" class="scene-preview" muted playsinline loop preload="none" poster="assets/still-03.png" src="assets/scene-4.mp4"></video><span aria-hidden="true">▶</span></button><button class="scene-open" data-scene="2" aria-label="Play: Lost Cherry bottle among cherries" data-ru-label="Смотреть: Флакон Lost Cherry среди вишен"><video controlslist="nodownload" class="scene-preview" muted playsinline loop preload="none" poster="assets/still-02.png" src="assets/scene-2.mp4"></video><span aria-hidden="true">▶</span></button></div></div></section><section class="motion continuation" id="block-06"><div class="development-inner"><div class="stills-grid"><button class="scene-open" data-scene="5" aria-label="Play: Dark cherry liquid texture" data-ru-label="Смотреть: Фактура тёмной вишнёвой жидкости"><video controlslist="nodownload" class="scene-preview" muted playsinline loop preload="none" poster="assets/still-04.png" src="assets/scene-5.mp4"></video><span aria-hidden="true">▶</span></button><button class="scene-open" data-scene="3" aria-label="Play: Bottle detail with flowers and almonds" data-ru-label="Смотреть: Деталь флакона, цветы и миндаль"><video controlslist="nodownload" class="scene-preview" muted playsinline loop preload="none" poster="assets/still-05.png" src="assets/scene-3.mp4"></video><span aria-hidden="true">▶</span></button><button class="scene-open" data-scene="6" aria-label="Play: Lost Cherry bottle with red backlighting" data-ru-label="Смотреть: Флакон Lost Cherry в красной подсветке"><video controlslist="nodownload" class="scene-preview" muted playsinline loop preload="none" poster="assets/still-06.png" src="assets/scene-6.mp4"></video><span aria-hidden="true">▶</span></button></div></div></section><footer class="contact" id="contact" aria-labelledby="contact-title">
  <div class="contact-card">
  <div class="contact-intro">
@@ -234,12 +232,12 @@
  <div class="contact-methods">
   <a class="contact-email" href="mailto:chunosovsed@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>chunosovsed@gmail.com</a>
   <div class="contact-socials">
-   <a class="contact-social" href="https://t.me/sergeichunosov"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11 22 3l-4 18-7-5-3 3v-5L2 11Zm6 3L18 7l-7 9"/></svg>Telegram</a>
-   <a class="contact-social" href="https://www.instagram.com/chunosov.ai/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r=".8"/></svg>Instagram</a>
+   <a class="contact-social" href="https://t.me/sergeichunosov" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11 22 3l-4 18-7-5-3 3v-5L2 11Zm6 3L18 7l-7 9"/></svg>Telegram</a>
+   <a class="contact-social" href="https://www.instagram.com/chunosov.ai/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r=".8"/></svg>Instagram</a>
   </div>
  </div>
  <figure class="contact-qr">
-   <a href="https://t.me/sergeichunosov" aria-label="Telegram">
+   <a href="https://t.me/sergeichunosov" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
    <img src="assets/contact-qr.png" width="390" height="390" loading="lazy" alt="QR code for personal Telegram contact" data-ru-alt="QR-код для связи в Telegram">
    </a>
    <figcaption data-ru="QR-код Telegram">Telegram QR code</figcaption>
@@ -286,7 +284,15 @@ const dialog=document.getElementById('image-dialog'),full=document.getElementByI
 const zoom=document.getElementById('zoom-image');function toggleZoom(){const active=dialog.classList.toggle('zoomed');zoom.textContent=active?zoomOutText():zoomInText();zoom.setAttribute('aria-pressed',String(active));}zoom.addEventListener('click',toggleZoom);full.addEventListener('click',toggleZoom);dialog.addEventListener('close',()=>{document.body.style.overflow='';scenePreviews.forEach(v=>{sceneObserver.unobserve(v);sceneObserver.observe(v);});});
 
 const sceneDialog=document.getElementById('scene-dialog'),scenePlayer=document.getElementById('scene-player'),scenePreviews=document.querySelectorAll('.scene-preview');
-const sceneObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&!sceneDialog.open&&!dialog.open&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.play().catch(()=>{});}else{v.pause();}});},{threshold:.25});scenePreviews.forEach(v=>sceneObserver.observe(v));
+const sceneMotionAllowed = matchMedia('(min-width: 741px) and (prefers-reduced-motion: no-preference)');
+const sceneObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&!sceneDialog.open&&!dialog.open&&sceneMotionAllowed.matches){v.play().catch(()=>{});}else{v.pause();}});},{threshold:.25});scenePreviews.forEach(v=>sceneObserver.observe(v));
+sceneMotionAllowed.addEventListener('change', () => {
+  for (const preview of scenePreviews) {
+    if (!sceneMotionAllowed.matches) preview.pause();
+    sceneObserver.unobserve(preview);
+    sceneObserver.observe(preview);
+  }
+});
 document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('video').forEach(v=>v.pause());scenePlayer.src='assets/scene-'+b.dataset.scene+'.mp4';scenePlayer.muted=true;sceneDialog.showModal();document.body.style.overflow='hidden';scenePlayer.play().catch(()=>{});}));document.getElementById('close-scene').addEventListener('click',()=>sceneDialog.close());sceneDialog.addEventListener('close',()=>{scenePlayer.pause();document.body.style.overflow='';scenePreviews.forEach(v=>{sceneObserver.unobserve(v);sceneObserver.observe(v);});});scenePlayer.addEventListener('ended',()=>{scenePlayer.currentTime=0;scenePlayer.pause();});
 </script><script src="../../replay.js?v=2"></script><script>
 const film = document.querySelector('.film-frame video');
@@ -297,6 +303,12 @@ restoreOnEnd(film,startFilm,()=>{
 });
 film.controls = false;
 startFilm.hidden = false;
+film.parentElement.querySelector('.inline-close').addEventListener('click', () => {
+  film.pause();
+  film.currentTime = 0;
+  startFilm.hidden = false;
+  startFilm.focus({preventScroll: true});
+});
 startFilm.addEventListener('click', async () => {
   film.controls = !film.hasAttribute("data-custom");
   startFilm.hidden = true;

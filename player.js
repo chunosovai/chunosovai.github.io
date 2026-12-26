@@ -36,7 +36,7 @@
     function show() {
       clearTimeout(timer);
       bar.classList.remove('idle');
-      if (!video.paused) timer = setTimeout(() => bar.classList.add('idle'), 2200);
+      if (!video.paused) timer = setTimeout(() => bar.classList.add('idle'), 1700);
     }
     function syncState(showControls = true) {
       const paused = video.paused;
@@ -99,7 +99,7 @@
     play.onclick = toggle;
     video.addEventListener('click', event => {
       if (!bar.isConnected) return;
-      if (event.pointerType === 'touch' && !video.paused) show();
+      if (event.pointerType === 'touch' || bar.classList.contains('idle')) show();
       else toggle();
     });
     stage.addEventListener('keydown', event => {
@@ -132,7 +132,7 @@
     };
     seek.oninput = () => { video.currentTime = Number(seek.value); };
     expand.onclick = toggleScreen;
-    for (const event of ['play', 'pause', 'ended', 'emptied']) video.addEventListener(event, syncState);
+    for (const event of ['play', 'playing', 'pause', 'ended', 'emptied']) video.addEventListener(event, syncState);
     for (const event of ['timeupdate', 'durationchange', 'loadedmetadata']) video.addEventListener(event, syncTime);
     video.addEventListener('volumechange', syncVolume);
     document.addEventListener('fullscreenchange', syncScreen);
@@ -142,8 +142,11 @@
       syncVolume();
       syncScreen(false);
     });
-    stage.addEventListener('pointermove', show);
-    bar.addEventListener('focusin', show);
+    stage.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'touch') show();
+    });
+    stage.addEventListener('focusin', show);
+    stage.closest('dialog')?.querySelector('#close-scene')?.addEventListener('focus', show);
     new MutationObserver(syncState).observe(stage, {attributes:true, subtree:true, attributeFilter:['hidden']});
     stage.classList.add('film-stage');
     stage.append(bar);

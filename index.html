@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" data-en-content="Sergei Chunosov — AI Visual Creator. Cinematic films, brand concepts and animation." content="Сергей Чуносов — автор ИИ-фильмов. Кинематографичные ИИ-фильмы, рекламные концепты и анимация.">
+<meta name="theme-color" content="#111110">
+<title data-en="Sergei Chunosov — AI Visual Creator">Сергей Чуносов — автор ИИ-фильмов</title>
+<style>
+@font-face {
+  font-family: Manrope;
+  src: url('projects/lost-cherry/fonts/Manrope.ttf');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bg: #111110;
+  --ink: #f0ebe4;
+  --muted: #b4ada4;
+  --accent: #d6b4a7;
+  --top-height: 78px;
+  --slide-height: max(248px, calc(100svh - var(--top-height)));
+  --media-height: max(130px, calc(var(--slide-height) - 66px));
+  --wide-width: calc(var(--media-height) * 16 / 9);
+  --content-width: min(100%, var(--wide-width));
+  --radius: 10px;
+  --spacing: clamp(8px, 1.25vw, 20px);
+  --page-inset: clamp(30px, 4.5vw, 88px);
+  --type-label: 12px;
+  --type-body: 14px;
+  --type-link: 16px;
+  --type-name: clamp(20px, 1.6vw, 24px);
+  --type-heading: clamp(23px, 2.2vw, 32px);
+  scrollbar-gutter: stable;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--type-body)/1.5 Manrope, Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { font: inherit; cursor: pointer; }
+.shell { width: min(96%, 1920px); margin-inline: auto; }
+.top { width: min(calc(100% - 2 * var(--page-inset)), 1920px); }
+.site-header { scroll-snap-align: start; }
+.top {
+  --language-space: 80px;
+  display: grid; align-items: center; padding-block: 20px;
+  grid-template-columns: 1fr min(max(560px, var(--wide-width)), calc(100% - 2 * var(--language-space))) 1fr;
+}
+.identity {
+  grid-area: 1 / 1 / 2 / 3; justify-self: start;
+  font-size: var(--type-name); line-height: 1.15; font-weight: 450; letter-spacing: -.012em;
+}
+.identity small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--type-label); font-weight: 400; }
+.nav, .languages { display: flex; align-items: center; }
+.nav { grid-area: 1 / 1 / 2 / 3; justify-self: end; gap: 0 clamp(18px, 2vw, 34px); }
+:is(.nav, .languages) a { display: inline-flex; align-items: center; min-height: 38px; color: var(--muted); font-weight: 400; }
+:is(.nav, .languages) a:is(:hover, [aria-current]), .text-link:hover { color: var(--ink); }
+.languages { grid-area: 1 / 3; justify-self: end; gap: 7px; color: var(--muted); font-size: var(--type-label); }
+.work {
+  display: grid; align-content: center; min-block-size: var(--slide-height);
+  width: 100%; padding-block: 7px; margin: 0 auto; scroll-snap-align: start;
+}
+#works > :is(.work, .portrait-pair):not([hidden]) ~ :is(.work, .portrait-pair):not([hidden]) {
+  margin-top: clamp(38px, 7svh, 96px);
+}
+.film-cover {
+  position: relative; overflow: hidden; background: #080807;
+  width: 100%; border-radius: var(--radius);
+}
+.wide { width: var(--content-width); aspect-ratio: 16 / 9; margin-inline: auto; }
+.wide + .caption { width: var(--content-width); margin-inline: auto; }
+.portrait-layout { width: min(100%, calc(var(--media-height) * 9 / 16)); margin-inline: auto; }
+.portrait-layout .film-cover, .lost-stage .film-cover, .family-stage .film-cover { aspect-ratio: 9 / 16; }
+#tea-set .inline-stage { aspect-ratio: 27 / 47; }
+#tea-set .portrait-layout { width: min(100%, calc(var(--media-height) * 27 / 47)); }
+.inline-player, .inline-start, .inline-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.inline-start { border: 0; padding: 0; background: transparent; }
+#villa-life .inline-start img { filter: url(#villa-detail); }
+.inline-start:focus-visible { outline-offset: -4px; }
+.play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: clamp(46px, 4.6vw, 62px); aspect-ratio: 1; border: 1px solid #ffffff91;
+  border-radius: 50%; background: #151311af; display: grid; place-items: center;
+}
+.play::after { content: ""; border-block: 8px solid transparent; border-left: 13px solid white; margin-left: 3px; }
+.inline-start:hover .play { background: #151311e0; }
+.lost-stage, .family-stage {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: var(--spacing); align-items: center; width: var(--content-width); margin-inline: auto;
+}
+.with-stills > .caption { width: var(--content-width); margin-inline: auto; }
+#a-day-by-the-sea > .caption { padding-top: 7px; }
+.still { display: block; overflow: hidden; aspect-ratio: 9 / 16; border-radius: var(--radius); }
+.still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lost-stage a.still:hover { outline: 1px solid var(--accent); outline-offset: 3px; }
+.caption { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(56%); align-items: baseline; gap: 4px 14px; padding-top: 12px; }
+.caption h2 { font-size: var(--type-link); font-weight: 450; margin: 0; }
+.caption-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; text-align: right; gap: 3px 13px; }
+.caption-meta :is(p, .work-note, .text-link) { color: var(--muted); font-size: var(--type-label); margin: 0; }
+.caption-meta .text-link { color: var(--accent); }
+@media (min-width: 741px) {
+  #lamborghini .caption { grid-template-columns: max-content minmax(0, 1fr); }
+}
+.section-label { color: var(--muted); font-size: 14px; font-weight: 500; margin: 0 0 12px; }
+.portrait-pair {
+  --pair-width: calc(var(--media-height) * 9 / 16);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing);
+  align-content: center; align-items: start; min-block-size: var(--slide-height);
+  width: var(--content-width); margin-inline: auto; padding-block: 7px; scroll-snap-align: start;
+}
+.portrait-pair .work { width: min(100%, var(--pair-width)); min-block-size: 0; padding: 0; margin: 0; scroll-snap-align: none; }
+.portrait-pair .portrait-layout { width: 100%; }
+.portrait-pair > .work:first-child { grid-column: 1; justify-self: start; }
+.portrait-pair > .work:last-child { grid-column: 2; justify-self: end; }
+.stories-pair { padding-block-start: clamp(18px, 4svh, 36px); }
+@media (min-width: 741px) {
+  .portfolio-content { --content-width: min(100%, calc(var(--wide-width) * 1.05)); }
+  .stories-pair { --pair-width: calc(var(--media-height) * 9 / 16 * 1.08); }
+  :is(#a-day-by-the-sea, #lost-cherry) { padding-block: clamp(16px, 3svh, 28px); }
+}
+.advertising-pair { padding-block-start: 40px; }
+.advertising-pair .portrait-layout { position: relative; }
+.advertising-pair .section-label { position: absolute; bottom: calc(100% + 12px); margin: 0; }
+.tabletop {
+  width: var(--content-width);
+  margin: clamp(38px, 7svh, 96px) auto 0;
+  scroll-snap-align: start;
+}
+.tabletop-grid { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 48fr) minmax(0, 47fr); gap: var(--spacing); }
+.tabletop-grid .work { align-content: start; min-block-size: 0; padding: 0; margin: 0; scroll-snap-align: none; }
+.tabletop-grid .portrait-layout, .tabletop-grid #tea-set .portrait-layout { width: 100%; }
+.tabletop-grid .caption { grid-template-columns: 1fr; }
+.tabletop-grid .caption-meta { display: none; }
+.text-link { color: var(--accent); }
+.villa-credits { color: var(--muted); font-size: 11px; }
+.villa-credits summary { cursor: pointer; }
+.villa-credits p { margin-top: 4px; }
+.villa-credits a { color: var(--accent); }
+.contact {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline; gap: 8px clamp(24px, 4vw, 64px);
+  width: var(--content-width); margin-inline: auto;
+  padding-block: clamp(86px, 17svh, 164px) clamp(88px, 14svh, 160px);
+  scroll-snap-align: end;
+}
+.contact h2 { font-size: var(--type-heading); font-weight: 450; line-height: 1.2; letter-spacing: -.025em; margin: 0; }
+.contact-disciplines { margin: 12px 0 0; color: var(--muted); }
+.copyright { margin: 20px 0 0; color: var(--muted); font-size: var(--type-label); }
+.contact-methods { display: grid; width: max-content; max-width: 100%; justify-self: end; }
+.contact-methods a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact-email {
+  justify-content: end; text-align: right; overflow-wrap: anywhere;
+  font-size: 18px; text-decoration: underline;
+  text-decoration-color: #605852; text-decoration-thickness: 1px; text-underline-offset: .24em;
+}
+.contact-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+.contact-social {
+  justify-content: center; padding-inline: 8px; border: 1px solid #393331; border-radius: 6px;
+  color: var(--muted); font-size: 16px; font-weight: 500;
+}
+.contact-social:hover { border-color: #605852; }
+.contact-methods a:hover { color: var(--accent); }
+html { scroll-snap-type: none; overflow-anchor: none; }
+@media (max-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+  .identity { grid-area: 1 / 1; }
+  .languages { grid-area: 1 / 2; }
+  .nav { grid-area: 2 / 1 / 3 / -1; justify-self: start; flex-wrap: wrap; gap: 0 16px; }
+}
+@media (max-width: 560px) {
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .contact-methods { grid-row: 2; }
+}
+@media (max-width: 740px) {
+  :root {
+    --media-height: max(130px, calc(var(--slide-height) - 82px));
+    --page-inset: clamp(18px, 4.5vw, 30px);
+  }
+  .shell { width: 94%; }
+  .top { width: calc(100% - 2 * var(--page-inset)); }
+  .contact { padding-top: clamp(68px, 12svh, 100px); }
+  .top { padding-block: 12px 9px; }
+  .nav a { min-height: 34px; }
+  .work { padding-block: 10px; }
+  .portrait-pair { min-block-size: 0; }
+  .portrait-pair .caption { grid-template-columns: 1fr; }
+  .tabletop-grid { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 22px; }
+  .lost-stage, .family-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lost-stage .film-cover, .family-stage .film-cover {
+    grid-row: 1; grid-column: 1 / -1; justify-self: center;
+    width: min(100%, calc(max(125px, var(--media-height) - 64px) * 9 / 16));
+  }
+  :is(.lost-stage, .family-stage) .still { aspect-ratio: auto; height: 60px; }
+  :is(.lost-stage, .family-stage) .still img { object-fit: contain; background: #080807; }
+  .family-stage .film-cover { width: min(100%, calc(max(125px, var(--media-height) - 42px) * 9 / 16)); }
+  .family-stage .still { height: clamp(72px, 12svh, 110px); }
+  .caption { column-gap: 9px; }
+}
+/* Where the Road Ends: crop the original stills only, leaving playback at full frame. */
+#northbound .still { position: relative; }
+#northbound .still img { position: absolute; object-fit: cover; }
+#northbound .still:first-child img { width: 109%; height: 109%; left: -4.05%; top: 0; }
+#northbound .inline-start img { width: 125%; height: 125%; inset: -8% auto auto -13%; }
+#northbound .still:last-child img { width: 115%; height: 115%; left: -7.5%; bottom: 0; }
+#northbound .caption { padding-top: 7px; }
+@media (max-width:740px) {
+  #northbound .still { aspect-ratio: 9/16; width: auto; }
+  #northbound .still:first-child { justify-self: end; }
+  #northbound .still:last-child { justify-self: start; }
+}
+</style>
+<link rel="stylesheet" href="studio.css">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="fonts/Raleway.ttf">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="fonts/Inter.ttf">
+<link rel="stylesheet" href="cinema.css">
+<link rel="stylesheet" href="home.css?v=7-lang">
+<link rel="stylesheet" href="player.css?v=7">
+<link rel="stylesheet" href="layout.css?v=9-mobile-section-spacing">
+<script defer src="player.js?v=8-scroll"></script>
+</head>
+<body data-view="home">
+<header class="site-header">
+ <div class="shell top">
+  <a class="identity" href="index.html" data-view="home"><svg class="mark" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14V9Q3 4 8 4H14M26 4H32Q37 4 37 9V14M37 26V31Q37 36 32 36H26M14 36H8Q3 36 3 31V26"/><path stroke="#e8bb94" d="M15 12.8Q15 11 16.8 12L28 19Q29.5 20 28 21L16.8 28Q15 29 15 27.2Z"/></svg><span data-en="Sergei Chunosov">Сергей Чуносов</span><small data-en="AI Visual Creator">Автор ИИ-фильмов</small></a>
+  <nav id="section-nav" class="nav" aria-label="Разделы портфолио" data-en-label="Portfolio navigation">
+   <a href="index.html" data-view="home" data-en="Home">Главная</a>
+   <a href="?view=stories" data-view="stories" data-en="Stories">Истории</a>
+   <a href="?view=brands" data-view="brands" data-en="Commercial">Реклама</a>
+   <a href="?view=animation" data-view="animation" data-en="Animation">Анимация</a>
+
+  </nav>
+  <div class="actions"><div class="languages" role="group" aria-label="Язык" data-en-label="Language">
+   <a href="?lang=en" data-language="en" lang="en">EN</a>
+   <span aria-hidden="true">/</span>
+   <a href="?lang=ru" data-language="ru" lang="ru">RU</a>
+  </div>
+  <a class="reach" href="#contact" data-en="Contact">Контакты</a>
+  <button class="menu-toggle" type="button" aria-controls="section-nav" aria-expanded="false" data-en="Menu">Меню</button></div>
+ </div>
+</header>
+<div class="shell portfolio-content">
+<main>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="villa-detail" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.85" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="arithmetic" k2="1.42" k3="-.42"/></filter></svg>
+ <section id="works" aria-label="Работы" data-en-label="Work">
+  <article class="work" id="beauty-between" data-group="stories" data-home>
+   <div class="film-cover wide inline-stage">
+    <video id="beauty-between-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/beauty-between/cover-flowers.jpg" src="projects/beauty-between/film-balanced.mp4" aria-label="Красота мгновений" data-en-label="The Beauty Between" hidden></video>
+    <button class="inline-start" type="button" aria-label="Смотреть Красота мгновений" data-en-label="Watch The Beauty Between">
+     <img src="projects/beauty-between/cover-flowers.jpg" width="1920" height="1080" alt="Героиня фильма у цветочного магазина на улице Нью-Йорка" fetchpriority="high" data-en-alt="Woman by a flower stand in New York"><span class="play" aria-hidden="true"></span>
+    </button>
+   </div>
+   <div class="caption">
+     <h2 data-en="The Beauty Between">Красота мгновений</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Lifestyle">Жизнь в деталях</p>
+     </div>
+    </div>
+  </article>
+  <article class="work with-stills" id="a-day-by-the-sea" data-group="stories" data-home aria-labelledby="a-day-by-the-sea-title">
+   <div class="family-stage">
+    <div class="still"><img src="projects/family-holiday/layout-bike-wide.webp" alt="Герой едет на велосипеде по аллее с пальмами" loading="lazy" data-en-alt="Cyclist between palm trees"></div>
+    <div class="film-cover inline-stage">
+     <video id="a-day-by-the-sea-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/family-holiday/cover-full-2k.jpg" src="projects/family-holiday/film.mp4" aria-label="День у моря" data-en-label="A Day by the Sea" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть фильм «День у моря»" data-en-label="Watch A Day by the Sea">
+      <img src="projects/family-holiday/cover-full-2k.jpg" width="1440" height="2560" alt="Семья обнимается на берегу моря" loading="lazy" data-en-alt="Family embracing on the beach"><span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="still"><img src="projects/family-holiday/layout-shore-splash.webp" alt="Девочка брызгает водой на мелководье, мужчина улыбается" loading="lazy" data-en-alt="A child splashes in shallow water"></div>
+   </div>
+   <div class="caption">
+     <h2 id="a-day-by-the-sea-title" data-en="A Day by the Sea">День у моря</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Lifestyle">Стиль жизни</p>
+     </div>
+    </div>
+  </article>
+  <article class="work" id="villa-life" data-group="brands" data-home aria-labelledby="villa-life-title">
+   <div class="film-cover inline-stage wide">
+    <video id="villa-life-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/villa-life/cover.png" src="projects/villa-life/film.mp4" aria-label="Атмосфера виллы" data-en-label="Villa Life" hidden></video>
+    <button class="inline-start" type="button" aria-label="Смотреть фильм «Атмосфера виллы»" data-en-label="Watch Villa Life">
+     <img src="projects/villa-life/cover.png" width="1920" height="1080" alt="Девушка в белом платье на террасе виллы" loading="lazy" data-en-alt="Woman in white on a villa terrace"><span class="play" aria-hidden="true"></span>
+    </button>
+   </div>
+   <div class="caption">
+    <h2 id="villa-life-title" data-en="Villa Life">Атмосфера виллы</h2>
+    <div class="caption-meta">
+     <p class="work-type" data-en="Architecture · Lifestyle">Архитектура · Стиль жизни</p>
+    </div>
+   </div>
+  </article>
+  <article class="work with-stills" id="northbound" data-group="stories" hidden aria-labelledby="northbound-title">
+   <div class="family-stage">
+    <div class="still"><img src="projects/northbound/road.png" alt="Внедорожник на прибрежной дороге" loading="lazy" data-en-alt="SUV on a coastal road"></div>
+    <div class="film-cover inline-stage">
+     <video id="northbound-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/northbound/cover.png" src="projects/northbound/film.mp4" aria-label="Там, где кончается дорога" data-en-label="Where the Road Ends" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть фильм «Там, где кончается дорога»" data-en-label="Watch Where the Road Ends">
+      <img src="projects/northbound/cover.png" width="1080" height="1920" alt="Путешественник на скале у моря" loading="lazy" data-en-alt="Traveller overlooking the sea"><span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="still"><img src="projects/northbound/lake.png" alt="Горы отражаются в озере" loading="lazy" data-en-alt="Mountains reflected in a lake"></div>
+   </div>
+   <div class="caption">
+     <h2 id="northbound-title" data-en="Where the Road Ends">Там, где кончается дорога</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Travel">Путешествия</p>
+     </div>
+    </div>
+  </article>
+  <article class="work" id="the-coast-road" data-group="stories" data-home aria-labelledby="the-coast-road-title">
+   <div class="film-cover inline-stage wide">
+    <video id="the-coast-road-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/the-coast-road/cover.jpg?v=2" src="projects/the-coast-road/film.mp4" aria-label="В одном ритме" data-en-label="Same Beat" hidden></video>
+    <button class="inline-start" type="button" aria-label="Смотреть фильм «В одном ритме»" data-en-label="Watch Same Beat">
+     <img src="projects/the-coast-road/cover.jpg?v=2" width="1920" height="1080" alt="Парень и девушка улыбаются и едут рядом на скейтах по дороге вдоль моря" loading="lazy" data-en-alt="Two friends skateboarding along the coast"><span class="play" aria-hidden="true"></span>
+    </button>
+   </div>
+   <div class="caption">
+    <h2 id="the-coast-road-title" data-en="Same Beat">В одном ритме</h2>
+    <div class="caption-meta">
+     <p class="work-type" data-en="Lifestyle">Стиль жизни</p>
+    </div>
+   </div>
+  </article>
+  <article class="work" id="lamborghini" data-group="brands" data-home>
+   <div class="film-cover wide inline-stage">
+    <video id="lamborghini-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/revuelto/cover.jpg" src="projects/revuelto/film-final.mp4" aria-label="Lamborghini Revuelto" hidden></video>
+    <button id="lamborghini-start" class="inline-start" type="button" aria-label="Смотреть Lamborghini Revuelto" data-en-label="Watch Lamborghini Revuelto">
+     <img src="projects/revuelto/cover.jpg" width="1920" height="1080" alt="Lamborghini Revuelto на горной дороге" loading="lazy" data-en-alt="Lamborghini Revuelto on a mountain road"><span class="play" aria-hidden="true"></span>
+    </button>
+   </div>
+   <div class="caption">
+     <h2>Lamborghini Revuelto</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Automotive · Spec Commercial">Автомобили · Рекламный концепт</p>
+
+     </div>
+    </div>
+  </article>
+  <article class="work" id="one-happy-step" data-group="animation" data-home aria-labelledby="one-happy-step-title">
+   <div class="film-cover wide inline-stage">
+    <video id="one-happy-step-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/one-happy-step/cover.jpg" src="projects/one-happy-step/film-soft-ending.mp4" aria-label="Один счастливый шаг — анимационный короткометражный фильм, созданный с ИИ" data-en-label="One Happy Step — AI animated short film" hidden></video>
+    <button class="inline-start" type="button" aria-label="Смотреть Один счастливый шаг" data-en-label="Watch One Happy Step">
+     <img src="projects/one-happy-step/cover.jpg" width="1920" height="1080" alt="Герой мультфильма выбирает сине-белые кроссовки в магазине" loading="lazy" data-en-alt="Choosing a pair of blue and white sneakers"><span class="play" aria-hidden="true"></span>
+    </button>
+   </div>
+   <div class="caption">
+     <h2 id="one-happy-step-title" data-en="One Happy Step">Один счастливый шаг</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Animation · Independent Concept">Анимация · Независимый концепт</p>
+
+     </div>
+    </div>
+  </article>
+  <article class="work with-stills" id="lost-cherry" data-group="brands" data-home>
+   <div class="lost-stage">
+    <a class="still case-link" href="projects/lost-cherry/film-centered.html" aria-label="Lost Cherry — о проекте" data-en-label="Lost Cherry — about the project"><img src="projects/lost-cherry/assets/still-03.png" alt="Вишня с каплей на чёрном фоне" loading="lazy" width="1080" height="1920" data-en-alt="Cherry against black"></a>
+    <div class="film-cover inline-stage">
+     <video id="lost-cherry-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/lost-cherry/assets/film-poster.png" src="projects/lost-cherry/assets/lost-cherry-film.mp4" aria-label="Tom Ford · Lost Cherry" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть Lost Cherry" data-en-label="Watch Lost Cherry"><img src="projects/lost-cherry/assets/film-poster.png" alt="Tom Ford Lost Cherry — кадр фильма" width="1080" height="1920" loading="lazy" data-en-alt="Lost Cherry film still"><span class="play" aria-hidden="true"></span></button>
+    </div>
+    <a class="still case-link" href="projects/lost-cherry/film-centered.html" aria-label="Lost Cherry — о проекте" data-en-label="Lost Cherry — about the project"><img src="projects/lost-cherry/assets/still-06.png" alt="Флакон Tom Ford Lost Cherry с красным светом" loading="lazy" width="1080" height="1920" data-en-alt="Perfume bottle in red light"></a>
+   </div>
+   <div class="caption">
+     <h2>Tom Ford · Lost Cherry</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Fragrance · Independent Concept">Парфюмерия · Независимый концепт</p>
+     </div>
+     <div class="case-actions">
+      <a class="text-link case-link" href="projects/lost-cherry/film-centered.html"><span data-en="About the project">О проекте</span></a>
+     </div>
+    </div>
+  </article>
+  <div class="portrait-pair stories-pair" data-work-group hidden>
+  <article class="work portrait-work" id="morning-ritual" data-group="stories" hidden aria-labelledby="morning-ritual-title">
+   <div class="portrait-layout">
+    <div class="film-cover inline-stage">
+     <video id="morning-ritual-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/morning-ritual/cover-cup-3k.jpg" src="projects/morning-ritual/film.mp4" aria-label="Утренний ритуал" data-en-label="Morning Ritual" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть Утренний ритуал" data-en-label="Watch Morning Ritual">
+      <img src="projects/morning-ritual/cover-cup-3k.jpg" width="1728" height="3072" alt="Девушка улыбается у окна с чашкой чая" loading="lazy" data-en-alt="Woman drinking tea by the window"><span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="caption">
+     <h2 id="morning-ritual-title" data-en="Morning Ritual">Утренний ритуал</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Lifestyle">Стиль жизни</p>
+     </div>
+    </div>
+   </div>
+  </article>
+  <article class="work portrait-work" id="the-magic-of-nature" data-group="stories" hidden aria-labelledby="nature-title">
+   <div class="portrait-layout">
+    <div class="film-cover inline-stage">
+     <video id="nature-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/the-magic-of-nature/cover.jpg" src="projects/the-magic-of-nature/film.mp4" aria-label="Магия природы" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть Магия природы" data-en-label="Watch The Magic of Nature">
+      <img src="projects/the-magic-of-nature/cover.jpg" width="1440" height="2560" alt="Жёлтый цветок с каплями росы в солнечном свете" loading="lazy" data-en-alt="Dew on a yellow flower"><span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="caption">
+     <h2 id="nature-title" data-en="The Magic of Nature">Магия природы</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Nature">Природа</p>
+     </div>
+    </div>
+   </div>
+  </article>
+  </div>
+  <article class="work" id="sprite" data-group="brands" hidden aria-labelledby="sprite-title">
+   <div class="film-cover wide inline-stage">
+    <video id="sprite-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/sprite/cover.jpg" src="projects/sprite/film.mp4" aria-label="Sprite — Вкус момента" hidden></video>
+    <button class="inline-start" type="button" aria-label="Смотреть Sprite — Вкус момента" data-en-label="Watch Sprite — Taste the Moment">
+     <img src="projects/sprite/cover.jpg" width="1920" height="1080" alt="Герой с банкой Sprite в солнечном бассейне" loading="lazy" data-en-alt="Man with a Sprite can in a sunny pool"><span class="play" aria-hidden="true"></span>
+    </button>
+   </div>
+   <div class="caption">
+     <h2 id="sprite-title" data-en="Sprite — Taste the Moment">Sprite — Вкус момента</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Beverage · Spec Commercial">Напитки · Рекламный концепт</p>
+
+     </div>
+    </div>
+  </article>
+  <div class="portrait-pair advertising-pair portrait-trio" data-work-group hidden>
+  <article class="work portrait-work" id="a-space-for-living" data-group="brands" hidden aria-labelledby="villa-title">
+   <div class="portrait-layout">
+    <div class="film-cover inline-stage">
+     <video id="villa-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/a-space-for-living/cover.jpg" src="projects/a-space-for-living/film.mp4" aria-label="Пространство для жизни" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть Пространство для жизни" data-en-label="Watch A Space for Living">
+      <img src="projects/a-space-for-living/cover.jpg" width="1080" height="1920" alt="Вилла над морем с бирюзовым бассейном" loading="lazy" data-en-alt="Seaside villa with a turquoise pool"><span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="caption">
+     <h2 id="villa-title" data-en="A Space for Living">Пространство для жизни</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Architecture">Архитектура</p>
+     </div>
+    </div>
+   </div>
+  </article>
+  <article class="work portrait-work" id="beauty-in-motion" data-group="brands" hidden aria-labelledby="beauty-motion-title">
+   <div class="portrait-layout">
+    <div class="film-cover inline-stage">
+     <video id="beauty-motion-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/beauty-in-motion/cover.jpg" src="projects/beauty-in-motion/film.mp4" aria-label="Красота в движении" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть Красота в движении" data-en-label="Watch Beauty in Motion">
+      <img src="projects/beauty-in-motion/cover.jpg" width="1080" height="1920" alt="Портрет с золотистым макияжем" loading="lazy" data-en-alt="Portrait with golden makeup"><span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="caption">
+     <h2 id="beauty-motion-title" data-en="Beauty in Motion">Красота в движении</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Beauty">Косметика</p>
+     </div>
+    </div>
+   </div>
+  </article>
+  <article class="work portrait-work" id="winter-luxury" data-group="brands" hidden aria-labelledby="winter-luxury-title">
+   <div class="portrait-layout">
+    <div class="film-cover inline-stage">
+     <video id="winter-luxury-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/winter-luxury/cover.jpg" src="projects/winter-luxury/film.mp4" aria-labelledby="winter-luxury-title" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть «Зимняя роскошь»" data-en-label="Watch Winter Luxury">
+      <img src="projects/winter-luxury/cover.jpg" width="1080" height="1920" alt="Зелёный флакон духов и золотой браслет в снегу под еловой веткой" data-en-alt="A green perfume bottle and a gold bracelet in the snow beneath a fir branch" loading="lazy"><span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="caption">
+     <h2 id="winter-luxury-title" data-en="Winter Luxury">Зимняя роскошь</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Product Film · Spec Commercial">Предметная реклама · Рекламный концепт</p>
+     </div>
+    </div>
+   </div>
+  </article>
+  </div>
+  <div class="tabletop" data-work-group hidden>
+   <div class="tabletop-grid">
+    <article class="work portrait-work" id="coffee" data-group="brands" hidden aria-labelledby="coffee-title">
+    <div class="portrait-layout">
+     <div class="film-cover inline-stage">
+      <video id="coffee-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/coffee/cover.jpg" src="projects/coffee/film.mp4" aria-label="Кофе" hidden></video>
+      <button class="inline-start" type="button" aria-label="Смотреть Кофе" data-en-label="Watch Coffee">
+       <img src="projects/coffee/cover.jpg" width="1080" height="1920" alt="Чашка кофе с латте-артом на деревянном столе" loading="lazy" data-en-alt="Latte art"><span class="play" aria-hidden="true"></span>
+      </button>
+     </div>
+     <div class="caption">
+      <h2 id="coffee-title" data-en="Coffee">Кофе</h2>
+      <div class="caption-meta">
+       <p class="work-type" data-en="Beverage">Напитки</p>
+      </div>
+     </div>
+    </div>
+   </article>
+    <article class="work portrait-work" id="tea-set" data-group="brands" hidden aria-labelledby="tea-set-title">
+    <div class="portrait-layout">
+     <div class="film-cover inline-stage">
+      <video id="tea-set-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/tea-set/cover.jpg" src="projects/tea-set/film-short.mp4" aria-label="Чайный сервиз" data-en-label="Tea Set" hidden></video>
+      <button class="inline-start" type="button" aria-label="Смотреть «Чайный сервиз»" data-en-label="Watch Tea Set">
+       <img src="projects/tea-set/cover.jpg" width="1080" height="1880" alt="Голубой чайный сервиз с ромашками на солнечном столе" loading="lazy" data-en-alt="Blue tea set with daisies"><span class="play" aria-hidden="true"></span>
+      </button>
+     </div>
+     <div class="caption">
+      <h2 id="tea-set-title" data-en="Tea Set">Чайный сервиз</h2>
+      <div class="caption-meta">
+       <p class="work-type" data-en="Tableware">Посуда</p>
+      </div>
+     </div>
+    </div>
+   </article>
+    <article class="work portrait-work" id="mojito" data-group="brands" hidden aria-labelledby="mojito-title">
+   <div class="portrait-layout">
+    <div class="film-cover inline-stage">
+     <video id="mojito-player" class="inline-player" controls controlslist="nodownload" playsinline preload="none" poster="projects/mojito/cover.jpg" src="projects/mojito/film.mp4" aria-label="Мохито" hidden></video>
+     <button class="inline-start" type="button" aria-label="Смотреть Мохито" data-en-label="Watch Mojito">
+      <img src="projects/mojito/cover.jpg" width="1080" height="1920" alt="Стакан мохито со льдом, лаймом и мятой" loading="lazy" data-en-alt="Mojito with lime and mint"><span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="caption">
+     <h2 id="mojito-title" data-en="Mojito">Мохито</h2>
+     <div class="caption-meta">
+      <p class="work-type" data-en="Beverage">Напитки</p>
+     </div>
+    </div>
+   </div>
+  </article>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="contact" id="contact" aria-labelledby="contact-title">
+ <div class="contact-card">
+ <div class="contact-intro">
+  <div class="contact-copy">
+   <h2 id="contact-title" data-en="Let’s talk about your idea">Давайте обсудим вашу идею</h2>
+   <p class="contact-disciplines" data-en="Advertising · Visual concepts · Short films">Реклама · Визуальные концепции · Короткие фильмы</p>
+   <p class="copyright"><span data-en="© 2026 Sergei Chunosov">© 2026 Сергей Чуносов</span></p>
+  </div>
+ </div>
+ <div class="contact-methods">
+  <a class="contact-email" href="mailto:chunosovsed@gmail.com">chunosovsed@gmail.com</a>
+  <div class="contact-socials">
+   <a class="contact-social" href="https://t.me/sergeichunosov">Telegram</a>
+   <a class="contact-social" href="https://www.instagram.com/chunosov.ai/">Instagram</a>
+  </div>
+ </div>
+ <figure class="contact-qr">
+   <a href="https://t.me/sergeichunosov" aria-label="Telegram">
+   <img src="projects/lost-cherry/assets/contact-qr.png" width="390" height="390" loading="lazy" alt="QR-код для связи в Telegram" data-en-alt="QR code for personal Telegram contact">
+   </a>
+   <figcaption data-en="Telegram QR code">QR-код Telegram</figcaption>
+ </figure>
+ </div>
+</footer>
+</div>
+<script src="replay.js?v=2"></script>
+<script src="language.js"></script>
+<script>
+const views = new Set(['home', 'stories', 'brands', 'animation']);
+const slides = [...document.querySelectorAll('.work')];
+const workGroups = document.querySelectorAll('[data-work-group]');
+const viewLinks = document.querySelectorAll('a[data-view]');
+const languageLinks = document.querySelectorAll('[data-language]');
+
+function siteUrl(language, group) {
+  const params = new URLSearchParams();
+  params.set('lang', language);
+  if (group !== 'home') params.set('view', group);
+  if (new URLSearchParams(location.search).has('design')) params.set('design','1');
+  return 'index.html' + (params.size ? '?' + params : '');
+}
+function renderView() {
+  const requestedView = new URLSearchParams(location.search).get('view');
+  const localView = location.protocol === 'file:' && location.hash.startsWith('#section-')
+    ? location.hash.slice('#section-'.length) : null;
+  const linkedWork = slides.find(slide => '#' + slide.id === location.hash);
+  const linkedView = linkedWork?.hasAttribute('data-home') ? 'home' : linkedWork?.dataset.group;
+  const view = views.has(localView) ? localView : views.has(requestedView) ? requestedView : (linkedView ?? 'home');
+  document.body.dataset.view = view;
+  const villa = document.getElementById('villa-life');
+  const previous = document.getElementById(view === 'brands' ? 'sprite' : 'a-day-by-the-sea');
+  if (previous.nextElementSibling !== villa) previous.after(villa);
+  for (const slide of slides) {
+    const visible = view === 'home' ? slide.hasAttribute('data-home') : slide.dataset.group === view;
+    slide.hidden = !visible;
+  }
+  for (const group of workGroups) {
+    group.hidden = !group.querySelector('.work:not([hidden])');
+  }
+  for (const link of viewLinks) {
+    if (link.closest('.nav')) {
+      if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  for (const link of languageLinks) {
+    link.href = siteUrl(link.dataset.language, view) + location.hash;
+  }
+  document.dispatchEvent(new Event('slideschange'));
+  return view;
+}
+
+function syncLanguageLinks() {
+  const language = document.documentElement.lang;
+  for (const link of viewLinks) link.href = siteUrl(language, link.dataset.view);
+  for (const link of document.querySelectorAll('.case-link')) {
+    const destination = new URL(link.href);
+    destination.searchParams.set('lang', language);
+    link.href = destination.href;
+  }
+  for (const link of document.querySelectorAll('.inline-close')) {
+    link.setAttribute('aria-label', language === 'en' ? 'Close video' : 'Закрыть видео');
+  }
+}
+
+initializePortfolioLanguage();
+syncLanguageLinks();
+document.addEventListener('portfolio-languagechange', syncLanguageLinks);
+const header = document.querySelector('.site-header');
+function syncHeaderSurface() {
+  header.classList.toggle('is-scrolled', window.scrollY >= 24);
+}
+syncHeaderSurface();
+window.addEventListener('scroll', syncHeaderSurface, { passive: true });
+window.addEventListener('pageshow', syncHeaderSurface);
+function setHeaderHeight() {
+  const height = header.offsetHeight + 'px';
+  const style = document.documentElement.style;
+  if (style.getPropertyValue('--top-height') !== height) style.setProperty('--top-height', height);
+}
+setHeaderHeight();
+new ResizeObserver(setHeaderHeight).observe(header);
+
+for (const video of document.querySelectorAll('video')) {
+  video.addEventListener('contextmenu', event => event.preventDefault());
+  video.addEventListener('dragstart', event => event.preventDefault());
+}
+
+const inlinePlayers = [...document.querySelectorAll('.inline-player')];
+function hidePlayer(player) {
+  player.pause();
+  player.currentTime = 0;
+  player.hidden = true;
+}
+function resetPlayers() {
+  for (const player of inlinePlayers) {
+    if (player.hidden) continue;
+    hidePlayer(player);
+    player.parentElement.querySelector('.inline-start').hidden = false;
+  }
+}
+const menuToggle = document.querySelector('.menu-toggle');
+function setMenu(open, restoreFocus = false) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  if (restoreFocus) menuToggle.focus({ preventScroll: true });
+}
+menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') === 'false'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    setMenu(false, true);
+  }
+});
+document.addEventListener('click', event => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+document.querySelector('.reach').addEventListener('click', event => {
+  setMenu(false);
+  if (location.hash && location.hash !== '#contact') {
+    event.preventDefault();
+    document.querySelector('#contact').scrollIntoView({block: 'start'});
+  }
+});
+
+let currentView = renderView();
+window.addEventListener('pageshow', event => {
+  if (event.persisted || !matchMedia('(min-width: 900px) and (min-height: 500px)').matches) return;
+  const work = slides.find(slide => '#' + slide.id === location.hash && !slide.hidden);
+  if (work) (work.closest('[data-work-group]') || work).scrollIntoView({block: 'start', behavior: 'instant'});
+});
+for (const link of viewLinks) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const local = location.protocol === 'file:';
+    const destination = local ? new URL('#section-' + link.dataset.view, location.href).href : link.href;
+    try {
+      if (destination !== location.href) history.pushState(null, '', destination);
+    } catch {
+      return;
+    }
+    event.preventDefault();
+    setMenu(false, menuToggle.getAttribute('aria-expanded') === 'true');
+    if (link.dataset.view !== currentView) resetPlayers();
+    currentView = renderView();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+}
+window.addEventListener('popstate', () => {
+  const nextView = renderView();
+  if (nextView !== currentView) resetPlayers();
+  currentView = nextView;
+});
+
+document.querySelectorAll('.inline-stage').forEach(stage => {
+  const player = stage.querySelector('.inline-player');
+  const cover = stage.querySelector('.inline-start');
+  const close = document.createElement('button');
+  close.className = 'inline-close';
+  close.type = 'button';
+  close.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close video' : 'Закрыть видео');
+  close.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  stage.append(close);
+
+  function closeVideo() {
+    hidePlayer(player);
+    cover.hidden = false;
+    cover.focus({preventScroll: true});
+  }
+  close.onclick = closeVideo;
+  stage.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || player.hidden || document.fullscreenElement || stage.classList.contains('expanded')) return;
+    closeVideo();
+  });
+  cover.addEventListener('click', () => {
+    player.hidden = false;
+    cover.hidden = true;
+    player.play().then(() => {
+      if (!player.hidden) player.focus({preventScroll: true});
+    }).catch(() => {
+      if (!player.hidden) closeVideo();
+    });
+  });
+  player.addEventListener('play', () => {
+    inlinePlayers.forEach(other => { if (other !== player) other.pause(); });
+  });
+  restoreOnEnd(player, cover, () => hidePlayer(player));
+});
+</script>
+<script src="slides.js?v=7-lang"></script>
+<script src="cinema.js?v=7-lang"></script>
+</body>
+</html>

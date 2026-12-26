@@ -21,7 +21,7 @@ function initializePortfolioLanguage() {
   if (language !== 'ru' && language !== 'en') {
     try { language = localStorage.getItem('portfolio-language'); } catch {}
   }
-  if (language !== 'ru' && language !== 'en') language = 'en';
+  if (language !== 'ru' && language !== 'en') language = 'ru';
 
   function apply() {
     root.lang = language;
